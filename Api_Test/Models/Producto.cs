@@ -17,5 +17,6 @@ public partial class Producto
 
     public decimal? Precio { get; set; }
 
-    public virtual Categoria? IdCategoriaNavigation { get; set; }
+    //cambio a la propiedad virtual
+    public virtual Categoria? oCategoria { get; set; }
 }
