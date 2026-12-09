@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Api_Test.Models;
 
-public partial class Categorium
+public partial class Categoria
 {
     public int CategoriaId { get; set; }
 
