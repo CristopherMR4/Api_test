@@ -26,7 +26,7 @@ namespace Api_Test.Controllers
 
             try
             {
-                lista = _dbContext.Productos.ToList();
+                lista = _dbContext.Productos.Include(c => c.oCategoria).ToList();
 
                 return StatusCode(StatusCodes.Status200OK, new { mensaje = "ok", Response = lista });
             }
