@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Api_Test.Models;
 
 namespace Api_Test.Controllers
 {
@@ -7,5 +9,33 @@ namespace Api_Test.Controllers
     [ApiController]
     public class ProductoController : ControllerBase
     {
+        public readonly DbapiContext _dbContext;
+
+        public ProductoController( DbapiContext _context)
+        {
+            _dbContext = _context;
+        }
+
+
+
+        [HttpGet]
+        [Route("Lista")]
+        public IActionResult GetLista() {
+        
+        List<Producto> lista = new List<Producto>();
+
+            try
+            {
+                lista = _dbContext.Productos.ToList();
+
+                return StatusCode(StatusCodes.Status200OK, new { mensaje = "ok", Response = lista });
+            }
+            catch (Exception ex) {
+
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = ex.Message, Response = lista });
+
+            }
+            
+        }
     }
 }
