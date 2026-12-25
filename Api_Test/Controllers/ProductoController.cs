@@ -37,5 +37,37 @@ namespace Api_Test.Controllers
             }
             
         }
+        //EndPoint Obtener
+        [HttpGet]
+        [Route("Obtener/{idProducto:int}")]
+        public IActionResult GetObtener(int idProducto)
+        {
+
+            Producto oProducto = _dbContext.Productos.Find(idProducto);
+
+
+            try
+            {
+
+                oProducto = _dbContext.Productos.Include(c =>c.oCategoria).Where(p => p.ProductoId == idProducto).FirstOrDefault();
+
+
+                if (oProducto == null)
+                {
+
+                    return BadRequest("Producto no Obtenido");
+
+                }
+
+                return StatusCode(StatusCodes.Status200OK, new { mensaje = "ok", Response =  oProducto});
+            }
+            catch (Exception ex)
+            {
+
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = ex.Message, Response = oProducto });
+
+            }
+
+        }
     }
 }
