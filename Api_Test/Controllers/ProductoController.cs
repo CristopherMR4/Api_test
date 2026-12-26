@@ -69,5 +69,22 @@ namespace Api_Test.Controllers
             }
 
         }
+        //Guardar
+        [HttpPost]
+        [Route("Guardar")]
+        public IActionResult PostGuardar([FromBody]Producto objeto)
+        {
+            try
+            {
+                _dbContext.Productos.Add(objeto);
+                _dbContext.SaveChanges();
+
+                return StatusCode(StatusCodes.Status200OK, new { mensaje = "OK" });
+            }
+            catch (Exception ex) {
+
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = ex.Message });
+            }
+        }
     }
 }
