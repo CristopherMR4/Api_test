@@ -120,6 +120,34 @@ namespace Api_Test.Controllers
             }
         }
 
+        [HttpDelete]
+        [Route("Eliminar/{idProducto:int}")]
+        public IActionResult Eliminar(int idProducto)
+        {
+            Producto    oProducto = _dbContext.Productos.Find(idProducto);
+
+
+            if (oProducto == null) {
+
+                return BadRequest("Producto no encontrado");
+            
+            }
+
+            try
+            {
+                _dbContext.Productos.Remove(oProducto);
+                _dbContext.SaveChanges();
+
+                return StatusCode(StatusCodes.Status200OK, new { mensaje = "OK" });
+
+            }
+            
+            catch (Exception ex) { 
+            
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = ex.Message });
+            
+            }
+        }
 
     }
 }
