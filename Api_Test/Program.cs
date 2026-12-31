@@ -18,6 +18,16 @@ builder.Services.AddControllers().AddJsonOptions(opt =>
     opt.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
 });
 
+var ReglasCors = "MisReglasCors";
+builder.Services.AddCors(opt => {
+
+    opt.AddPolicy(name: ReglasCors, builder =>
+    {
+
+        builder.AllowAnyHeader().AllowAnyOrigin().AllowAnyMethod();
+    });
+
+});
 
 var app = builder.Build();
 
@@ -27,6 +37,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors(ReglasCors);
 
 app.UseHttpsRedirection();
 

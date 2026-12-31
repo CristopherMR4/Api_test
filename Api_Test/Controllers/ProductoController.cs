@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Api_Test.Models;
+using Microsoft.AspNetCore.Cors;
 
 namespace Api_Test.Controllers
 {
+    [EnableCors("MisReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductoController : ControllerBase
